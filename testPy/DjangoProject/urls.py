@@ -17,7 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('staff/', admin.site.urls),
     path('api/', include('ecommerce.products.routing.user_urls.routing')),
-    path('api/', include('accounts.routing.user_urls.routing')),
+    path('api/', include('accounts.staff.routing.user_urls.routing')),
+    path('api/', include('accounts.consumer.routing.user_urls.routing')),
 ]

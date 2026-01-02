@@ -1,3 +1,8 @@
+from django.utils import timezone
+
+from core.mixin.time_stamp_mixin import TimeStampMixin
+
+
 class BaseRepository:
     model = None
 
@@ -14,6 +19,9 @@ class BaseRepository:
     def create(self, **kwargs):
         if not self.model:
             raise ValueError("Model is not defined in repository")
+        has_timestamp = TimeStampMixin in self.model.__mro__
+        if has_timestamp:
+            kwargs["created_at"] = timezone.now()
         return self.model.objects.create(**kwargs)
 
     def update(self, instance, **kwargs):
